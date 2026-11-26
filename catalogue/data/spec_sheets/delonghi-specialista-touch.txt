@@ -1,0 +1,42 @@
+Product: De'Longhi La Specialista Touch Manual Coffee Maker (Silver)
+Brand: De'Longhi
+Model code: EC9455.M
+Source: https://www.delonghi.com/en-ie/p/la-specialista-touch-la-specialista-touch-manual-coffee-maker-ec9455.m-ex2/EC9455.M+EX%3A2.html?pid=0132126104
+Retrieved: 25 November 2026
+
+Warranty: 2-year included warranty
+Maximum cup height: 120 mm
+Pump pressure: 15 bar
+Water tank capacity: 1.8 l
+Input power: 1450 W
+Frequency: 50-60 Hz
+Voltage: 220-240V
+SKU: 0132126104
+Product dimensions: 319x367x400
+Product weight: 10.4 kg
+Function: Latte macchiato
+Function: Hot milk
+Function: Automatic cappuccino
+Function: Latte
+Function: Flat white
+Function: Espresso
+Function: Americano/Long Black
+Function: Hot water dispenser
+Function: Cold brew
+Colour: Silver
+Material: Metal
+Feature: Cup holder
+Autocappuccino system: Auto LatteArt
+Heating type: Thermoblock
+Feature: Removable drip tray
+Feature: Water level indicator
+Dose: 2
+Grinding setting: 15
+Temperature setting: 4
+Personalisation: 8 recettes customisables (8 customisable recipes)
+Milk temperature setting: 4
+Milk texture setting: 5
+Control method: Touch
+Display type: 3.5" TFT colour
+Accessory: Coffee tamper
+Accessory: Milk jug

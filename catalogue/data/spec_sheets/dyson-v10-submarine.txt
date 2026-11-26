@@ -1,0 +1,15 @@
+Product: Dyson V10 Submarine Cordless Stick Vacuum Cleaner
+Brand: Dyson
+Model code: 594594-01
+Source: https://www.dyson.ie/vacuum-cleaners/cordless/v10/submarine
+Retrieved: 25 November 2026
+
+Weight: 3.3 kg
+Charge time: 3.5 hrs
+Filtration: 99.99% to 0.3 microns
+Bin volume: 0.76 L
+Suction power (MAX mode): 150 W
+Maximum run time: 60 min
+Height: 2,021 mm
+Length: 252 mm
+Width: 255 mm

@@ -1,0 +1,14 @@
+Product: De'Longhi Eclettica Kettle (White)
+Brand: De'Longhi
+Model code: KBY3001.W
+Source: https://www.delonghi.com/en-ie/p/eclettica-kettles-eclettica-kettle-kby3001.w/KBY3001.W.html?pid=0210110217
+Retrieved: 25 November 2026
+
+Warranty: 2-year included warranty
+Frequency: 50-60 Hz
+Voltage: 220-240V
+Product weight: 1.163 kg
+SKU: 0210110217
+Colour: White
+Material: Metal
+Control method: Lever

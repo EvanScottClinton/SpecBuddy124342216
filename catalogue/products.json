@@ -1,0 +1,128 @@
+[
+  {
+    "id": "dyson-airwrap-id",
+    "name": "Dyson Airwrap i.d. Multi-styler and Dryer, Straight+Wavy (Ceramic Pink)",
+    "brand": "Dyson",
+    "category": "Hair care",
+    "barcode": "",
+    "model_code": "601857-01",
+    "spec_sheet": "catalogue/data/spec_sheets/dyson-airwrap-id.txt"
+  },
+  {
+    "id": "dyson-airwrap-coanda2x",
+    "name": "Dyson Airwrap Co-anda2x Multi-styler and Dryer, Straight+Wavy (Ceramic Pink/Rose Gold)",
+    "brand": "Dyson",
+    "category": "Hair care",
+    "barcode": "",
+    "model_code": "492467-01",
+    "spec_sheet": "catalogue/data/spec_sheets/dyson-airwrap-coanda2x.txt"
+  },
+  {
+    "id": "dyson-v10-submarine",
+    "name": "Dyson V10 Submarine Cordless Stick Vacuum Cleaner",
+    "brand": "Dyson",
+    "category": "Floor care",
+    "barcode": "",
+    "model_code": "594594-01",
+    "spec_sheet": "catalogue/data/spec_sheets/dyson-v10-submarine.txt"
+  },
+  {
+    "id": "dyson-v10-konical",
+    "name": "Dyson V10 Konical Cordless Stick Vacuum Cleaner",
+    "brand": "Dyson",
+    "category": "Floor care",
+    "barcode": "",
+    "model_code": "419633-01",
+    "spec_sheet": "catalogue/data/spec_sheets/dyson-v10-konical.txt"
+  },
+  {
+    "id": "delonghi-specialista-arte",
+    "name": "De'Longhi La Specialista Arte Manual Espresso Maker (Green)",
+    "brand": "De'Longhi",
+    "category": "Coffee machines",
+    "barcode": "",
+    "model_code": "EC9155.GR",
+    "spec_sheet": "catalogue/data/spec_sheets/delonghi-specialista-arte.txt"
+  },
+  {
+    "id": "delonghi-specialista-touch",
+    "name": "De'Longhi La Specialista Touch Manual Coffee Maker (Silver)",
+    "brand": "De'Longhi",
+    "category": "Coffee machines",
+    "barcode": "",
+    "model_code": "EC9455.M",
+    "spec_sheet": "catalogue/data/spec_sheets/delonghi-specialista-touch.txt"
+  },
+  {
+    "id": "delonghi-argento-flora-kettle",
+    "name": "De'Longhi Argento Flora Kettle (Azure)",
+    "brand": "De'Longhi",
+    "category": "Kettles",
+    "barcode": "",
+    "model_code": "KBX3016.AZ",
+    "spec_sheet": "catalogue/data/spec_sheets/delonghi-argento-flora-kettle.txt"
+  },
+  {
+    "id": "delonghi-eclettica-kettle",
+    "name": "De'Longhi Eclettica Kettle (White)",
+    "brand": "De'Longhi",
+    "category": "Kettles",
+    "barcode": "",
+    "model_code": "KBY3001.W",
+    "spec_sheet": "catalogue/data/spec_sheets/delonghi-eclettica-kettle.txt"
+  },
+  {
+    "id": "aarke-carbonator-3",
+    "name": "Aarke Carbonator 3 Sparkling Water Maker (Matte Black)",
+    "brand": "Aarke",
+    "category": "Sparkling water makers",
+    "barcode": "",
+    "model_code": "AAC3-BLACK",
+    "spec_sheet": "catalogue/data/spec_sheets/aarke-carbonator-3.txt"
+  },
+  {
+    "id": "aarke-carbonator-pro",
+    "name": "Aarke Carbonator Pro Sparkling Water Maker (Matte Black)",
+    "brand": "Aarke",
+    "category": "Sparkling water makers",
+    "barcode": "",
+    "model_code": "",
+    "spec_sheet": "catalogue/data/spec_sheets/aarke-carbonator-pro.txt"
+  },
+  {
+    "id": "kenwood-triblade-xl",
+    "name": "Kenwood Triblade XL Hand Blender",
+    "brand": "Kenwood",
+    "category": "Hand blenders",
+    "barcode": "",
+    "model_code": "HBM40.004WH",
+    "spec_sheet": "catalogue/data/spec_sheets/kenwood-triblade-xl.txt"
+  },
+  {
+    "id": "braun-multiquick-7",
+    "name": "Braun MultiQuick 7 Hand Blender",
+    "brand": "Braun",
+    "category": "Hand blenders",
+    "barcode": "",
+    "model_code": "MQ7045X",
+    "spec_sheet": "catalogue/data/spec_sheets/braun-multiquick-7.txt"
+  },
+  {
+    "id": "smeg-tsf01-toaster",
+    "name": "Smeg 50's Style 2-Slice Toaster (Cream)",
+    "brand": "Smeg",
+    "category": "Toasters",
+    "barcode": "8017709186937",
+    "model_code": "TSF01CRUK",
+    "spec_sheet": "catalogue/data/spec_sheets/smeg-tsf01-toaster.txt"
+  },
+  {
+    "id": "delonghi-eclettica-toaster",
+    "name": "De'Longhi Eclettica Toaster (Beige)",
+    "brand": "De'Longhi",
+    "category": "Toasters",
+    "barcode": "",
+    "model_code": "CTY4003.BG",
+    "spec_sheet": "catalogue/data/spec_sheets/delonghi-eclettica-toaster.txt"
+  }
+]

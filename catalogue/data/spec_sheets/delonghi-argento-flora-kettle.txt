@@ -1,0 +1,20 @@
+Product: De'Longhi Argento Flora Kettle (Azure)
+Brand: De'Longhi
+Model code: KBX3016.AZ
+Source: https://www.delonghi.com/en-ie/p/argento-kettles-kbx3016.az-argento-flora-kettle/KBX3016.AZ.html?pid=0210110082
+Retrieved: 25 November 2026
+
+Warranty: 2-year included warranty
+Frequency: 50/60 Hz
+Voltage: 220-240V
+Product weight: 1.194 kg
+SKU: 0210110082
+Product dimensions: 200x260x260
+Colour: Azure
+Material: Metal
+Control method: Lever
+Feature: Power on light
+Feature: Water level indicator
+Pouring filter: Removable
+Feature: Power cable storage
+Feature: Detachable lid

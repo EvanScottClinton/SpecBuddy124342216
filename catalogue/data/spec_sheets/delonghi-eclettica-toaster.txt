@@ -1,0 +1,20 @@
+Product: De'Longhi Eclettica Toaster (Beige)
+Brand: De'Longhi
+Model code: CTY4003.BG
+Source: https://www.delonghi.com/en-gb/p/eclettica-toasters-eclettica-toaster-cty4003.bg/CTY4003.BG.html?pid=0230140132
+Retrieved: 26 November 2026
+
+Slots: 4
+Input power: 1800 W
+Frequency: 50-60 Hz
+Voltage: 220-240V
+SKU: 0230140132
+Product weight: 2.842 kg
+Function: Defrost
+Function: Reheat
+Function: Browning control
+Control method: Button
+Accessory: Crumb tray
+Colour: Beige
+Material: Metal
+Finish: Glossy
