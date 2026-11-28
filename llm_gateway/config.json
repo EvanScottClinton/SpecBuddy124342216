@@ -1,0 +1,6 @@
+{
+  "provider": "mock",
+  "model": "gemini-2.0-flash",
+  "timeout_seconds": 8,
+  "prompt_file": "llm_gateway/prompt.txt"
+}
