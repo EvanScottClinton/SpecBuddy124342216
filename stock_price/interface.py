@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
+from typing import Optional
 
 
 @dataclass
@@ -13,5 +14,5 @@ class StockPriceService(ABC):
     """Gets prices and stock levels"""
 
     @abstractmethod
-    def get(self, product_id: str) -> StockInfo:
-        """Gets the price and stock for a product"""
+    def get(self, product_id: str) -> Optional[StockInfo]:
+        """Gets the price and stock for a product or none if it isn't listed"""
