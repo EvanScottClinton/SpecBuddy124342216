@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpecBuddy - Results</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="phone">
+  <div class="header">
+    <a href="{{ url_for('api_gateway.home') }}">← Back</a>
+    <h1>Results</h1>
+    <a href="{{ url_for('api_gateway.home') }}">New Scan</a>
+  </div>
+
+  {% for product in products %}
+    {% set info = prices[product.id] %}
+    <div class="card">
+      <strong>{{ 'Product A' if loop.first else 'Product B' }}</strong><br>
+      {{ product.name }}<br>
+      {{ product.model_code or product.barcode }}<br>
+      <span class="confirmed">Product confirmed ✓</span><br>
+      <span class="note">
+        {% if info %}€{{ '%.2f' | format(info.price) }} · {{ 'In stock' if info.in_stock else 'Out of stock' }}
+        {% else %}Price not available{% endif %}
+      </span>
+    </div>
+  {% endfor %}
+
+  <div class="card">
+    {% if result.status == 'degraded' %}
+      <div class="warning">{{ result.summary }}</div>
+    {% else %}
+      <strong>AI Summary</strong>
+      <p>{{ result.summary }}</p>
+      <p class="note">AI summary of manufacturer spec sheets</p>
+    {% endif %}
+  </div>
+
+  <div class="section-title">{{ 'Differences' if products | length == 2 else 'Key Specifications' }}</div>
+  <div class="points">
+    {% for point in result.points %}
+      {% set parts = point.text.split(':', 1) %}
+      <div class="point">
+        {% if products | length == 2 and point.source_ids %}
+          {% set owner = products | selectattr('id', 'in', point.source_ids[0]) | first %}
+          {% if owner %}<span class="owner">{{ owner.name }}</span>{% endif %}
+        {% endif %}
+        {% if parts | length == 2 %}<strong>{{ parts[0] }}</strong>{{ parts[1] }}{% else %}{{ point.text }}{% endif %}
+        {% if point.source_ids %}<div class="source">Source: {{ point.source_ids | join(', ') }}</div>{% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+</body>
+</html>

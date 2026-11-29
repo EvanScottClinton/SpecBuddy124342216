@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpecBuddy</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="phone">
+  <div class="header"><h1>SpecBuddy</h1></div>
+
+  <div class="scanner">
+    <div class="title">Barcode Scanner</div>
+    <div class="camera">📷</div>
+    <div class="soon">Camera scanning coming in the next version</div>
+  </div>
+
+  <form method="post">
+    <label>Product A</label>
+    <input name="code1" value="{{ codes[0] if codes else '' }}" placeholder="Please enter product code" required>
+
+    <label>Product B (optional)</label>
+    <input name="code2" value="{{ codes[1] if codes else '' }}" placeholder="Please enter product code">
+
+    <label>Customer need (optional)</label>
+    <input name="need" value="{{ need or '' }}" placeholder="e.g. mostly for gaming">
+    <p class="note">Don't enter customer names, phone numbers or emails.</p>
+
+    {% if error %}
+      {% for code in unknown %}<p class="error">Code not recognised: {{ code }}</p>{% endfor %}
+      {% if not unknown %}<p class="error">Please enter at least one code.</p>{% endif %}
+    {% endif %}
+
+    <button type="submit">Explanation / Comparison</button>
+  </form>
+</div>
+</body>
+</html>

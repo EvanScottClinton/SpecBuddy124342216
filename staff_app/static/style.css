@@ -1,0 +1,26 @@
+
+body { font-family: Arial, sans-serif; background: #f2f2f2; }
+
+.phone { max-width: 420px; margin: 20px auto; padding: 16px; background: white; border: 2px solid #333; border-radius: 24px; }
+
+.header, .scanner, .card, .points, input, button { border: 1.5px solid #333; }
+
+.header { display: flex; justify-content: space-between; align-items: center; padding: 10px; }
+.header h1 { flex: 1; margin: 0; text-align: center; }
+.header a { color: #333; text-decoration: none; }
+
+.scanner, .card { margin: 12px auto; padding: 10px; text-align: center; }
+.scanner { width: 60%; font-size: 0.9em; }
+.camera { font-size: 3em; }
+input { width: 100%; padding: 9px; border-radius: 20px; box-sizing: border-box; }
+label { display: block; margin-top: 8px; font-weight: bold; font-size: 0.85em; }
+button { display: block; margin: 16px auto; padding: 10px 18px; background: white; font-weight: bold; }
+
+.section-title { margin-top: 16px; text-align: center; font-weight: bold; text-decoration: underline; }
+.point { padding: 8px; border-bottom: 1px solid #ccc; }
+.point strong { display: block; }
+
+.note, .owner, .source, .soon { color: #666; font-size: 0.8em; }
+.error { color: #b00020; text-align: center; }
+.confirmed { color: green; font-weight: bold; }
+.warning { background: #fff4e5; padding: 8px; }
