@@ -2,7 +2,7 @@
 
 SpecBuddy helps sales staff explain products to customers. Enter the barcode or model code of one or two products, and it shows the key specs, or the differences between them, using only the manufacturers' spec sheets. Every point shows where it came from.
 
-This is the Deliverable 2 prototype. The AI is a mock for now and will be replaced with a real one in Deliverable 3.
+This is the Deliverable 2 prototype and the AI is a mock for now and will be replaced with a real one in Deliverable 3.
 
 ## How to install
 
