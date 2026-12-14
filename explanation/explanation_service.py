@@ -8,8 +8,25 @@ from privacy_filter.interface import PrivacyFilter
 from retrieval.interface import Passage, RetrievalService
 
 MAX_PASSAGES = 50
-SOURCE_TAG = re.compile(r"\s*\[([^\]]+)\]\s*$")
+TAGS_AT_END = re.compile(r"(\s*\[[^\]]+\])+\s*$")
+ONE_TAG = re.compile(r"\[([^\]]+)\]")
 log = get_logger("explanation")
+
+
+def clean_line(line: str) -> str:
+    """Takes off bullet points and bold marks the AI might add"""
+    return line.replace("**", "").strip().lstrip("-*• ").strip()
+
+
+def find_sources(line: str) -> tuple[str, list[str]]:
+    """Splits a point into its text and the source ids at the end of it"""
+    tags = TAGS_AT_END.search(line)
+    if tags is None:
+        return line, []
+    ids = []
+    for inside in ONE_TAG.findall(tags.group(0)):
+        ids += [part.strip() for part in inside.split(",") if part.strip()]
+    return line[:tags.start()].strip(), ids
 
 
 class SpecBuddyExplanation(ExplanationService):
@@ -37,12 +54,12 @@ class SpecBuddyExplanation(ExplanationService):
         return self.check_sources(draft.text, passages)
 
     def check_sources(self, text: str, passages: list[Passage]) -> Result:
-        """Keeps only points that end with the id of a real passage, anything else is thrown away"""
+        """Keeps only points whose sources are all real passages, anything else is thrown away"""
         real_ids = {p.id for p in passages}
         summary = ""
         points = []
         for line in text.splitlines():
-            line = line.strip()
+            line = clean_line(line)
             if not line:
                 continue
             if line.startswith("SUMMARY:"):
@@ -51,11 +68,11 @@ class SpecBuddyExplanation(ExplanationService):
             if "could not confirm" in line.lower():
                 points.append(Point(text=line))
                 continue
-            tag = SOURCE_TAG.search(line)
-            if tag is None or tag.group(1) not in real_ids:
+            point_text, ids = find_sources(line)
+            if not ids or any(i not in real_ids for i in ids):
                 log.warning("Removed a point with no real source: %s", line)
                 continue
-            points.append(Point(text=line[:tag.start()].strip(), source_ids=[tag.group(1)]))
+            points.append(Point(text=point_text, source_ids=ids))
         return Result(summary=summary, points=points, status="ok")
 
     def fallback(self, passages: list[Passage]) -> Result:

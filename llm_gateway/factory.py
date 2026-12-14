@@ -1,25 +1,39 @@
 import json
+import os
 from pathlib import Path
-from typing import Optional
 
+from dotenv import load_dotenv
+
+from llm_gateway.gemini_llm import GeminiLLM
 from llm_gateway.interface import LLMGateway
 from llm_gateway.mock_llm import MockLLM
+from monitoring.logging_setup import get_logger
 
 CONFIG_FILE = Path(__file__).parent / "config.json"
+log = get_logger("llm_gateway")
 
 
-def load_config(path: Path = CONFIG_FILE) -> dict:
-    """Reads the mock AI's settings from config.json"""
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)
+def load_config() -> dict:
+    """Reads config.json"""
+    with open(CONFIG_FILE, encoding="utf-8") as file:
+        return json.load(file)
 
 
-def create_llm_gateway(config: Optional[dict] = None) -> LLMGateway:
-    """Gives back the AI named in the config, only the mock is built so far, the real AI comes in D3"""
-    config = config or load_config()
-    provider = config["provider"]
+def create_llm_gateway(config: dict | None = None) -> LLMGateway:
+    """Picks which AI to use from the config and the rest of the app never needs to know which one"""
+    if config is None:
+        config = load_config()
+    provider = config.get("provider")
 
     if provider == "mock":
         return MockLLM()
 
-    raise ValueError(f"AI provider '{provider}' is not set up yet")
+    if provider == "gemini":
+        load_dotenv()
+        api_key = os.getenv("GEMINI_API_KEY")
+        if not api_key:
+            log.warning("No GEMINI_API_KEY in .env, using the mock AI instead")
+            return MockLLM()
+        return GeminiLLM(api_key, config["model"], config["prompt_file"], config["timeout_seconds"])
+
+    raise ValueError(f"Unknown AI provider: {provider}")
