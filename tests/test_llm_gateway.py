@@ -4,6 +4,7 @@ from catalogue.json_catalogue import JsonCatalogue
 from llm_gateway.factory import create_llm_gateway
 from llm_gateway.mock_llm import MockLLM
 from retrieval.spec_sheet_retrieval import SpecSheetRetrieval
+from llm_gateway.gemini_llm import GeminiLLM
 
 catalogue = JsonCatalogue()
 retrieval = SpecSheetRetrieval(catalogue)
@@ -11,8 +12,23 @@ toaster = catalogue.get_product("smeg-tsf01-toaster")
 other_toaster = catalogue.get_product("delonghi-eclettica-toaster")
 
 
-def test_config_file_picks_the_mock():
-    assert isinstance(create_llm_gateway(), MockLLM)
+GEMINI_CONFIG = {"provider": "gemini", "model": "gemini-3.5-flash-lite",
+                 "timeout_seconds": 15, "prompt_file": "llm_gateway/prompt.txt"}
+
+
+def test_mock_provider_gives_the_mock():
+    assert isinstance(create_llm_gateway({"provider": "mock"}), MockLLM)
+
+
+def test_gemini_provider_gives_gemini(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "fake-key-for-testing")
+    assert isinstance(create_llm_gateway(GEMINI_CONFIG), GeminiLLM)
+
+
+def test_gemini_with_no_key_falls_back_to_mock(monkeypatch):
+    monkeypatch.setattr("llm_gateway.factory.load_dotenv", lambda: None)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    assert isinstance(create_llm_gateway(GEMINI_CONFIG), MockLLM)
 
 
 def test_unknown_provider_gives_clear_error():

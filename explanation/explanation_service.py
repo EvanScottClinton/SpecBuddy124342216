@@ -8,8 +8,7 @@ from privacy_filter.interface import PrivacyFilter
 from retrieval.interface import Passage, RetrievalService
 
 MAX_PASSAGES = 50
-TAGS_AT_END = re.compile(r"(\s*\[[^\]]+\])+\s*$")
-ONE_TAG = re.compile(r"\[([^\]]+)\]")
+ANY_TAG = re.compile(r"\s*\[([^\]]+)\]")
 log = get_logger("explanation")
 
 
@@ -19,14 +18,13 @@ def clean_line(line: str) -> str:
 
 
 def find_sources(line: str) -> tuple[str, list[str]]:
-    """Splits a point into its text and the source ids at the end of it"""
-    tags = TAGS_AT_END.search(line)
-    if tags is None:
-        return line, []
+    """Finds every source id in a point, and gives back the point without them"""
     ids = []
-    for inside in ONE_TAG.findall(tags.group(0)):
+    for inside in ANY_TAG.findall(line):
         ids += [part.strip() for part in inside.split(",") if part.strip()]
-    return line[:tags.start()].strip(), ids
+    text = ANY_TAG.sub("", line)
+    text = re.sub(r"\s+([,.;])", r"\1", text).strip()
+    return text, ids
 
 
 class SpecBuddyExplanation(ExplanationService):
@@ -65,12 +63,15 @@ class SpecBuddyExplanation(ExplanationService):
             if line.startswith("SUMMARY:"):
                 summary = line.removeprefix("SUMMARY:").strip()
                 continue
-            if "could not confirm" in line.lower():
-                points.append(Point(text=line))
-                continue
             point_text, ids = find_sources(line)
-            if not ids or any(i not in real_ids for i in ids):
-                log.warning("Removed a point with no real source: %s", line)
+            if not ids:
+                if "could not confirm" in line.lower():
+                    points.append(Point(text=point_text))
+                else:
+                    log.warning("Removed a point with no source: %s", line)
+                continue
+            if any(i not in real_ids for i in ids):
+                log.warning("Removed a point with a made-up source: %s", line)
                 continue
             points.append(Point(text=point_text, source_ids=ids))
         return Result(summary=summary, points=points, status="ok")
