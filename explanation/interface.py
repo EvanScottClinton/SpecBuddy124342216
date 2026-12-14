@@ -6,9 +6,10 @@ from catalogue.interface import Product
 
 @dataclass
 class Point:
-    """One point in the explanation and where it came from"""
+    """One point in the explanation, with the ids and links of the spec sheet lines it came from."""
     text: str
     source_ids: list[str] = field(default_factory=list)
+    source_urls: list[str] = field(default_factory=list)
 
 
 @dataclass

@@ -54,6 +54,7 @@ class SpecBuddyExplanation(ExplanationService):
     def check_sources(self, text: str, passages: list[Passage]) -> Result:
         """Keeps only points whose sources are all real passages, anything else is thrown away"""
         real_ids = {p.id for p in passages}
+        urls = {p.id: p.source for p in passages}
         summary = ""
         points = []
         for line in text.splitlines():
@@ -73,11 +74,11 @@ class SpecBuddyExplanation(ExplanationService):
             if any(i not in real_ids for i in ids):
                 log.warning("Removed a point with a made-up source: %s", line)
                 continue
-            points.append(Point(text=point_text, source_ids=ids))
+            points.append(Point(text=point_text, source_ids=ids, source_urls=[urls[i] for i in ids]))
         return Result(summary=summary, points=points, status="ok")
 
     def fallback(self, passages: list[Passage]) -> Result:
         """Used when the AI fails, shows the spec sheet lines as they are"""
-        points = [Point(text=p.text, source_ids=[p.id]) for p in passages]
+        points = [Point(text=p.text, source_ids=[p.id], source_urls=[p.source]) for p in passages]
         return Result(summary="The AI isn't available right now, so here are the spec sheet details.",
                       points=points, status="degraded")

@@ -43,12 +43,18 @@
     {% for point in result.points %}
       {% set parts = point.text.split(':', 1) %}
       <div class="point">
-        {% if products | length == 2 and point.source_ids %}
+        {% if result.status == 'degraded' and products | length == 2 and point.source_ids %}
           {% set owner = products | selectattr('id', 'in', point.source_ids[0]) | first %}
           {% if owner %}<span class="owner">{{ owner.name }}</span>{% endif %}
         {% endif %}
         {% if parts | length == 2 %}<strong>{{ parts[0] }}</strong>{{ parts[1] }}{% else %}{{ point.text }}{% endif %}
-        {% if point.source_ids %}<div class="source">Source: {{ point.source_ids | join(', ') }}</div>{% endif %}
+        {% if point.source_ids %}
+          <div class="source">Source:
+            {% for id in point.source_ids %}
+              {% if point.source_urls and point.source_urls[loop.index0] %}<a href="{{ point.source_urls[loop.index0] }}" target="_blank">{{ id }}</a>{% else %}{{ id }}{% endif %}{{ ', ' if not loop.last }}
+            {% endfor %}
+          </div>
+        {% endif %}
       </div>
     {% endfor %}
   </div>

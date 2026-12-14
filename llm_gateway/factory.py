@@ -22,7 +22,7 @@ def load_config() -> dict:
 def create_llm_gateway(config: dict | None = None) -> LLMGateway:
     """Picks which AI to use from the config and the rest of the app never needs to know which one"""
     if config is None:
-        config = load_config()
+        config = {"provider": "mock"} if os.getenv("SPECBUDDY_USE_MOCK") == "1" else load_config()
     provider = config.get("provider")
 
     if provider == "mock":
