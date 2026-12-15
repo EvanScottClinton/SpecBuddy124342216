@@ -34,3 +34,10 @@ def test_get_product_by_id():
 
 def test_get_product_unknown_id_gives_none():
     assert catalogue.get_product("not-a-real-product") is None
+
+
+
+def test_list_products_only_has_products_staff_can_look_up():
+    products = JsonCatalogue().list_products()
+    assert len(products) > 0
+    assert all(p.model_code or p.barcode for p in products)

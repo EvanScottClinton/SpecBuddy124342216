@@ -35,3 +35,8 @@ class JsonCatalogue(CatalogueService):
             if product.id == product_id:
                 return product
         return None
+
+    def list_products(self) -> list[Product]:
+        """Gives back every product that has a code staff can use, sorted by category then name."""
+        usable = [p for p in self.products if p.model_code or p.barcode]
+        return sorted(usable, key=lambda p: (p.category, p.name))

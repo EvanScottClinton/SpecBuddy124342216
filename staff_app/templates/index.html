@@ -14,15 +14,21 @@
     <div class="title">Barcode Scanner</div>
     <div id="reader"></div>
     <button type="button" onclick="startScan()">📷 Scan barcode</button>
-    <div class="soon" id="scan-status">Or type the code below</div>
+    <div class="soon" id="scan-status">Or type or pick the product below</div>
   </div>
 
   <form method="post">
     <label>Product A</label>
-    <input id="code1" name="code1" value="{{ codes[0] if codes else '' }}" placeholder="Please enter product code" required>
+    <input id="code1" name="code1" list="product-list" value="{{ codes[0] if codes else '' }}" placeholder="Type, scan or pick a product" required>
 
     <label>Product B (optional)</label>
-    <input id="code2" name="code2" value="{{ codes[1] if codes else '' }}" placeholder="Please enter product code">
+    <input id="code2" name="code2" list="product-list" value="{{ codes[1] if codes else '' }}" placeholder="Type, scan or pick a product">
+
+    <datalist id="product-list">
+      {% for p in all_products %}
+        <option value="{{ p.model_code or p.barcode }}">{{ p.name }}</option>
+      {% endfor %}
+    </datalist>
 
     <label>Customer need (optional)</label>
     <input name="need" value="{{ need or '' }}" placeholder="e.g. mostly for gaming">

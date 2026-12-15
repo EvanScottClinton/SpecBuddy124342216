@@ -25,3 +25,7 @@ class CatalogueService(ABC):
     @abstractmethod
     def get_product(self, product_id: str) -> Optional[Product]:
         """Find product by ID"""
+
+    @abstractmethod
+    def list_products(self) -> list[Product]:
+        """Gives back every product, so staff can pick one from a list"""
