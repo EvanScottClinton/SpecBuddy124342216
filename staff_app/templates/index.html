@@ -12,16 +12,17 @@
 
   <div class="scanner">
     <div class="title">Barcode Scanner</div>
-    <div class="camera">📷</div>
-    <div class="soon">Camera scanning coming in the next version</div>
+    <div id="reader"></div>
+    <button type="button" onclick="startScan()">📷 Scan barcode</button>
+    <div class="soon" id="scan-status">Or type the code below</div>
   </div>
 
   <form method="post">
     <label>Product A</label>
-    <input name="code1" value="{{ codes[0] if codes else '' }}" placeholder="Please enter product code" required>
+    <input id="code1" name="code1" value="{{ codes[0] if codes else '' }}" placeholder="Please enter product code" required>
 
     <label>Product B (optional)</label>
-    <input name="code2" value="{{ codes[1] if codes else '' }}" placeholder="Please enter product code">
+    <input id="code2" name="code2" value="{{ codes[1] if codes else '' }}" placeholder="Please enter product code">
 
     <label>Customer need (optional)</label>
     <input name="need" value="{{ need or '' }}" placeholder="e.g. mostly for gaming">
@@ -35,5 +36,48 @@
     <button type="submit">Explanation / Comparison</button>
   </form>
 </div>
+
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script>
+  let scanner = null;
+
+  // Puts the scanned code in Product A, or Product B if A is already filled
+  function fillCode(code) {
+    const a = document.getElementById("code1");
+    const b = document.getElementById("code2");
+    if (!a.value) { a.value = code; }
+    else if (!b.value) { b.value = code; }
+    else { a.value = code; }
+  }
+
+  function startScan() {
+    if (scanner) { return; }
+    const status = document.getElementById("scan-status");
+    status.textContent = "Point the camera at the barcode";
+    scanner = new Html5Qrcode("reader", {
+      formatsToSupport: [
+        Html5QrcodeSupportedFormats.EAN_13,
+        Html5QrcodeSupportedFormats.EAN_8,
+        Html5QrcodeSupportedFormats.UPC_A,
+        Html5QrcodeSupportedFormats.CODE_128
+      ]
+    });
+    scanner.start(
+      { facingMode: "environment" },
+      { fps: 10, qrbox: { width: 260, height: 120 } },
+      (text) => { fillCode(text); status.textContent = "Scanned: " + text; stopScan(); },
+      () => {}
+    ).catch(() => {
+      status.textContent = "Camera not available, please type the code instead";
+      scanner = null;
+    });
+  }
+
+  function stopScan() {
+    if (!scanner) { return; }
+    scanner.stop().then(() => scanner.clear()).catch(() => {});
+    scanner = null;
+  }
+</script>
 </body>
 </html>
